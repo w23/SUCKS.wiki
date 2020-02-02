@@ -30,6 +30,7 @@ u16[]: sizes for all fragments
 u8[sum(sizes)]: all fragments payload concatenated
 ```
 ### Connection
+New connection will have session_id = 0 (means we want to create new connection). Reply (send to packet origin) will contain real session_id to be used for this connection allocated by exit node.
 First fragment contains request:
 ```
 u8: host type: 00 - domain/string, 01 -- ipv4
@@ -57,6 +58,7 @@ TODO:
 - close connection (zero-sized fragment?)
 
 Concerns:
+- limited by 255 concurrent connection. Should be fine for initial tests though.
 - fragment window width vs bandwidth. 16 max fragments in flight means (16 * 1.5kb) / 0.25s * 10bits = 960kbit/s
   Requires better fragment metadata
 - asymmetric fragment metadata: sending needs only to signal a handful of fragments, but receiver needs to sends all received and unacknowledged fragments
