@@ -62,6 +62,7 @@ Concerns:
 - fragment window width vs bandwidth. 16 max fragments in flight means (16 * 1.5kb) / 0.25s * 10bits = 960kbit/s
   Requires better fragment metadata
 - asymmetric fragment metadata: sending needs only to signal a handful of fragments, but receiver needs to sends all received and unacknowledged fragments
+- on UDP retries with session_id=0 if more than one request is received, then exit node will create several new connections. We should figure out how to filter out duplicate attempts (client ip:port pair? unique client_session_id in request?)
 
 ## P02
 - Better fragment metadata
